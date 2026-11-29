@@ -143,7 +143,7 @@ $b = New-Object byte[] 48; [Security.Cryptography.RandomNumberGenerator]::Create
 
 ### 규칙으로 이어지는 점
 - V1은 2026-09-29 Neon에 적용됐다. 스키마를 바꾸려면 `V2__설명.sql`을 **새로** 만든다
-- 새 파일을 만든 뒤 `local` 프로필의 첫 `bootRun`은 Neon에 **되돌릴 수 없게** 적용된다. Testcontainers 테스트 통과 + 사용자 확인 후에 실행한다. 기본(`local-docker`) `bootRun`은 로컬 Docker DB에만 적용되므로 먼저 거기서 확인해 볼 수 있다
+- 새 파일을 만든 뒤 `local` 프로필의 첫 `bootRun`은 Neon에 **되돌릴 수 없게** 적용된다. Testcontainers 테스트가 통과하고 내가 확인한 뒤에 실행한다. 기본(`local-docker`) `bootRun`은 로컬 Docker DB에만 적용되므로 먼저 거기서 확인해 볼 수 있다
 
 ## 4. Neon
 
@@ -254,7 +254,7 @@ git push origin --delete <병합된 브랜치>   # GitHub에 남아 있을 때
 | 전체 빌드 + 테스트 | `./gradlew build` | Docker Desktop 켜짐 |
 | 테스트만 | `./gradlew test` | Docker Desktop 켜짐 |
 | 앱 실행 (로컬 Docker DB, 기본) | `./gradlew bootRun` | 리포 루트에서 `docker compose up -d` |
-| 앱 실행 (Neon 접속) | `$env:SPRING_PROFILES_ACTIVE='local'; ./gradlew bootRun` | 새 마이그레이션이 있으면 **먼저 사용자 확인** |
+| 앱 실행 (Neon 접속) | `$env:SPRING_PROFILES_ACTIVE='local'; ./gradlew bootRun` | 새 마이그레이션이 있으면 **먼저 내가 확인** |
 | 앱 상태 | 브라우저에서 `http://localhost:8080/actuator/health` | 앱 실행 중. 로컬에서는 `components.db`까지 보인다 |
 | Docker 동작 확인 | `docker run --rm hello-world` | Docker Desktop 켜짐 |
 | 화면 실행 (`frontend/`에서) | `npm run dev` | Node 22 최신, 처음엔 `npm ci` |
