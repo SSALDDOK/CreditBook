@@ -178,5 +178,5 @@ src/
 ├─ features/ledger/     거래 유형 표시 문구·거래 행(화면 간 공용)
 ├─ routes/              보호 라우트(RequireAuth)·로그인 후 이동 경로 검사 — 라우트 표는 App.tsx
 └─ lib/                 표시 형식(금액·날짜) 등 공용 함수
-e2e/                    Playwright 테스트(사용자 작성), support/ 계정 읽기
+e2e/                    Playwright 테스트(직접 작성·AI 초안 검토), support/ 계정 읽기
 ```
