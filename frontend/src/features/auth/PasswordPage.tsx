@@ -277,7 +277,7 @@ export function PasswordPage() {
             aria-describedby={formError ? formErrorId : undefined}
             data-testid="password-submit"
             data-state={pending ? 'pending' : 'idle'}
-            // 비활성 색은 지금 구현 그대로 둔다(사용자 결정 — 화면설계 쪽을 고친다)
+            // 비활성 색은 지금 구현 그대로 둔다(2026-11-03 결정 — 화면설계 쪽을 고친다)
             className={cn('mt-[9.5px] h-[44px] rounded-[9px] text-[15px] font-bold', pending && 'disabled:opacity-60')}
           >
             {pending ? (

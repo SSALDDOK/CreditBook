@@ -230,7 +230,7 @@ function AddEmployeeBody({
           )}
         </div>
 
-        {/* 권한 안내 상자 — 크기·모서리·글자·테두리는 화면설계 이미지대로, 배경 색만 기존 구현(bg-muted) 그대로(사용자 결정) */}
+        {/* 권한 안내 상자 — 크기·모서리·글자·테두리는 화면설계 이미지대로, 배경 색만 기존 구현(bg-muted) 그대로(2026-11-03 결정) */}
         <p
           className="mt-[14px] flex min-h-[38px] items-center rounded-[9px] border border-[#BFCBF4] bg-muted px-[15px] py-2 text-[12.5px] leading-[17px] text-[#2B4ACB]"
           data-testid="add-employee-role-note"
