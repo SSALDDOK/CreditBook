@@ -116,7 +116,7 @@ function ChargeDialogBody({
   // 두 단계가 같은 DialogContent 를 쓴다(단계가 바뀔 때 모달이 다시 열리거나 포커스가 밖으로 튀지 않게)
   const confirmingAmount = flow.confirmingAmount
   const confirming = confirmingAmount !== null
-  // 표시 전용 예상값(사용자 승인). 처리 뒤 잔액은 서버 응답·상세 재조회 값으로만 보여 준다
+  // 표시 전용 예상값(2026-10-15 승인). 처리 뒤 잔액은 서버 응답·상세 재조회 값으로만 보여 준다
   const expected = confirming ? previewBalanceAfterCharge(customer.balance, confirmingAmount) : null
 
   return (

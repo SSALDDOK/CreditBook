@@ -126,7 +126,7 @@ function UseDialogBody({
     },
   })
 
-  // 표시 전용 부족액(사용자 승인). 형식이 맞는 금액일 때만 본다
+  // 표시 전용 부족액(2026-10-15 승인). 형식이 맞는 금액일 때만 본다
   const typedShortage =
     flow.check.error === null && flow.check.amount !== null ? previewShortage(customer.balance, flow.check.amount) : null
 
@@ -142,7 +142,7 @@ function UseDialogBody({
   const confirming = confirmingAmount !== null
   // 확인 화면에 있는 동안 상세를 다시 받아(409 뒤) 잔액이 모자라게 됐으면 예상 잔액 대신 부족 안내를 보이고 [확인]을 막는다
   const confirmShortage = confirming ? previewShortage(customer.balance, confirmingAmount) : null
-  // 표시 전용 예상값(사용자 승인). 처리 뒤 잔액은 서버 응답·상세 재조회 값으로만 보여 준다
+  // 표시 전용 예상값(2026-10-15 승인). 처리 뒤 잔액은 서버 응답·상세 재조회 값으로만 보여 준다
   const expected = confirming && confirmShortage === null ? previewBalanceAfterUse(customer.balance, confirmingAmount) : 0
 
   return (
