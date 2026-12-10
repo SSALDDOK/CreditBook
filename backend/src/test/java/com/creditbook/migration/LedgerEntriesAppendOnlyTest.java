@@ -22,7 +22,7 @@ import com.creditbook.support.RequiresDocker;
 import com.creditbook.support.TestStores;
 
 /**
- * CB-7 / 정합성 증명 테스트 3종 중 "append-only 차단":
+ * CB-7 / 정합성 테스트 3종 중 "append-only 차단":
  * 애플리케이션 계정으로 ledger_entries 를 UPDATE·DELETE·TRUNCATE 하면 트리거가 거절하고,
  * 정정 수단인 반제 행 INSERT 는 계속 허용되는지 증명한다.
  */
