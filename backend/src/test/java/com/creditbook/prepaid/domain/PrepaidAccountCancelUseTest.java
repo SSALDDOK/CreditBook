@@ -85,6 +85,7 @@ class PrepaidAccountCancelUseTest {
 	}
 
 	@Test
+	@Tag("TC-34")
 	@DisplayName("충전 거래는 사용 취소 대상이 아니다")
 	void cancel_use_rejects_charge_entry() {
 		// given
