@@ -6,6 +6,11 @@ spring:
   datasource:
     hikari:
       maximum-pool-size: 5
+      # 아무도 쓰지 않으면 연결을 모두 닫는다. 운영 DB(Neon)는 5분 동안 조용해야 잠들고 켜져 있던 시간만큼 월 무료 한도를 쓴다.
+      # 기본값은 연결 5개를 늘 유지하며 약 2분마다 확인해서 DB 가 잠들지 못한다
+      minimum-idle: 0
+      idle-timeout: 60000
+      keepalive-time: 0
   jpa:
     open-in-view: false
     hibernate:
@@ -43,6 +48,10 @@ management:
   endpoint:
     health:
       show-details: never
+  health:
+    db:
+      # 10분마다 부르는 깨워 두기 요청이 DB 까지 깨우지 않게 한다. DB 연결은 기동할 때 마이그레이션·정합성 점검으로 확인된다
+      enabled: false
 
 creditbook:
   auth:

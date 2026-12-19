@@ -35,7 +35,7 @@
 
 - Docker DB를 켜지 않고 기본 `bootRun`을 하면 접속 실패로 기동이 멈춘다. Neon으로 넘어가지 않는다
 - 로컬 Docker DB는 비밀번호 없이(trust) 접속한다. 대신 포트를 `127.0.0.1`에만 열어 이 PC 밖에서는 붙을 수 없다
-- `/actuator/health`의 세부 정보(DB 종류, 디스크 용량)는 두 로컬 프로필에서만 보인다. 배포 기본값(`application.yml`)은 `never`라 `{"status":"UP"}`만 나온다 — 내부 정보 노출 방지
+- `/actuator/health`의 세부 정보(디스크 용량 등)는 두 로컬 프로필에서만 보인다. 배포 기본값(`application.yml`)은 `never`라 `{"status":"UP"}`만 나온다 — 내부 정보 노출 방지
 
 ## 2. Docker
 
@@ -255,7 +255,7 @@ git push origin --delete <병합된 브랜치>   # GitHub에 남아 있을 때
 | 테스트만 | `./gradlew test` | Docker Desktop 켜짐 |
 | 앱 실행 (로컬 Docker DB, 기본) | `./gradlew bootRun` | 리포 루트에서 `docker compose up -d` |
 | 앱 실행 (Neon 접속) | `$env:SPRING_PROFILES_ACTIVE='local'; ./gradlew bootRun` | 새 마이그레이션이 있으면 **먼저 내가 확인** |
-| 앱 상태 | 브라우저에서 `http://localhost:8080/actuator/health` | 앱 실행 중. 로컬에서는 `components.db`까지 보인다 |
+| 앱 상태 | 브라우저에서 `http://localhost:8080/actuator/health` | 앱 실행 중. DB 상태는 나오지 않는다 - 헬스 체크가 운영 DB를 깨우지 않게 뺐다(`management.health.db.enabled: false`) |
 | Docker 동작 확인 | `docker run --rm hello-world` | Docker Desktop 켜짐 |
 | 화면 실행 (`frontend/`에서) | `npm run dev` | Node 22 최신, 처음엔 `npm ci` |
 
